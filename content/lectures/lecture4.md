@@ -232,7 +232,7 @@ $$
 
 Since we have 8 parameters, we need to perturb the energy by $\pm c\vec{e}_i$ and we need to measure in 4 different bases, this means there are $8 \times 2 \times 4 = 64$ experiments we need to run for each iteration. 
 
-One extra consideration is the number of shots. Typically it is easy to run the same circuit for many shots. We will use 8192, which means that the expected error in our expectation values due to this finite sampling is $1/\sqrt{8192} \approx 1\%$, which is more than accurate enough for our purposes. If we require greater accuracy, we may need to increase the number of shots. The results from the simulator and using the IBM quantum computers is shown in {numref}`fig:VQE`.
+One extra consideration is the number of shots. Typically it is easy to run the same circuit for many shots. We will use 8192, which means that the expected error in our expectation values due to this finite sampling is $1/\sqrt{8192} \approx 1\%$, which is more than accurate enough for our purposes. If we require greater accuracy, we may need to increase the number of shots. The results are shown in {numref}`fig:VQE`. The optimisation was run on the simulator, and the energy at each iteration was then also measured on a real IBM quantum computer. The device follows the simulator closely, but noise biases its energies slightly upwards: the final energy is $-2.834 \pm 0.005$ Hartree on the device, compared with $-2.845$ on the simulator and the exact ground-state energy of $-2.863$.
 
 ```{figure} ../images/VQE.svg
 ---
@@ -241,7 +241,7 @@ width: 65%
 align: center
 ---
 
-Results of the VQE optimisation using the simulator and on a real IBM quantum device (obtained in a previous year of the course).
+VQE optimisation of HeH$^+$ at $R=90$ pm. Blue: energy at each iteration of the optimisation on the simulator (8192 shots). Orange: the same parameters measured on the IBM quantum computer `ibm_fez` (4096 shots, December 2026), with statistical error bars. The dashed line is the exact ground-state energy.
 ```
 
 

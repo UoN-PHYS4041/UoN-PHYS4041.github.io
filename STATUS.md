@@ -1,6 +1,6 @@
 # 2026–27 update: status
 
-Working notes for the 2026–27 overhaul of the course site. This file is not part of the website (it is excluded in `myst.yml`). Last updated: 16 Dec 2026.
+Working notes for the 2026–27 overhaul of the course site. This file is not part of the website (it is excluded in `myst.yml`). Last updated: 17 Dec 2026.
 
 All work so far is on the **`dev`** branch. `main` (and the live site) still has the old Jupyter Book 1 version.
 
@@ -31,12 +31,12 @@ All work so far is on the **`dev`** branch. `main` (and the live site) still has
 - **Figures regenerated with Qiskit** (scripts in `figures/`, see README):
   - `BlochSphereRotations.svg` and `RotationOptimisationExample.png` (Lecture 3);
   - `GradientComparison.png` and `SPSA.png` (Lecture 5). The rotation problem now uses the squared-distance loss $L^2$, a smooth expectation value; the captions are updated.
+- **Real-device figures** run on `ibm_fez` on 16 Dec 2026, using 117 s of QPU time: `BellState_IBM.svg` (Lecture 2) and `VQE.svg` (Lecture 4).
+  - The raw counts and job IDs are in `figures/hardware_results/`, and the Lecture 2 and 4 text and captions are updated.
+  - To redraw the figures without using QPU time: `uv run python figures/hardware.py --replot`.
 
 ## Outstanding
 
-- [ ] **Hardware figures:** jobs were **submitted on 16 Dec 2026** to `ibm_fez`, while it was in maintenance. They are queued: Bell `dchhgi9kg2os73ei4iag` and VQE `dchhgi9kg2os73ei4ibg`. The details are saved in `figures/hardware_results/pending.json`.
-  - Collect the results with `uv run python figures/hardware.py --retrieve`. This saves the results and redraws `BellState_IBM.svg` (Lecture 2) and `VQE.svg` (Lecture 4) for any job that has finished; it is safe to run repeatedly.
-  - Then update the Lecture 4 VQE caption, which currently says the data is from a previous year, and check the Lecture 2 text against the new numbers.
 - [ ] **IBM Classroom account:** check that the steps under "Option A" in `content/outline/hardwareAccess.md` match the real invitation flow.
 - [ ] **Projects:** the convenor's final read-through of the simplified main tasks.
 - [ ] **Publish:**

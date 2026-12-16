@@ -319,7 +319,7 @@ counts = result[0].data.meas.get_counts()
 
 Before using precious QPU time, you can test this code on a *fake backend*: a noisy simulation of a real device, e.g. `backend = FakeFez()` from `qiskit_ibm_runtime.fake_provider`. The notebook does exactly this.
 
-Running on a real device takes much longer than the simulator. The job has to be sent to the provider's servers, wait in a queue with everyone else's jobs, and then run. When plotting the histogram of the measurements you find something like {numref}`fig:bell_state_real`. Not only are the values further from 50%, but there are also non-zero probabilities for the states 01 and 10. Current devices are not perfect, and suffer from noise in the gates and the measurements. Regardless, we have run our first circuit on a quantum computer and created an entangled quantum state!
+Running on a real device takes much longer than the simulator. The job has to be sent to the provider's servers, wait in a queue with everyone else's jobs, and then run. When plotting the histogram of the measurements you find something like {numref}`fig:bell_state_real`. As well as the statistical fluctuations around 50%, there are now small but non-zero probabilities for the states 01 and 10, which never occur on the ideal simulator. Current devices are not perfect, and suffer from noise in the gates and the measurements. On today's best devices these errors are below 1% for a circuit this small, but they grow quickly with the number of gates and qubits. Regardless, we have run our first circuit on a quantum computer and created an entangled quantum state!
 
 ```{figure} ../images/BellState_IBM.svg
 ---
@@ -328,7 +328,7 @@ width: 60%
 align: center
 ---
 
-Histogram of the measurement outcomes for the Bell state circuit run on an IBM quantum computer. The non-zero probabilities of 01 and 10 come from noise in the device.
+Histogram of the measurement outcomes for the Bell state circuit run on the IBM quantum computer `ibm_fez` (4096 shots, December 2026). The error bars show the statistical uncertainty. The small non-zero probabilities of 01 and 10 come from noise in the device.
 ```
 
 ````{admonition} Exercises 2.3
