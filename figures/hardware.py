@@ -5,6 +5,8 @@ Usage (from the repository root):
     uv run python figures/hardware.py                 # run on the least busy real IBM device
     uv run python figures/hardware.py --backend NAME  # run on a specific IBM device
     uv run python figures/hardware.py --replot        # redraw the figures from saved results only
+    uv run python figures/hardware.py --submit        # submit the jobs and return immediately (e.g. during maintenance)
+    uv run python figures/hardware.py --retrieve      # later: collect the submitted jobs' results and make the figures
 
 Real runs need IBM Quantum credentials saved on this machine (QiskitRuntimeService.save_account).
 Raw counts, backend names and job IDs are saved in figures/hardware_results/, so the figures can be
@@ -39,21 +41,32 @@ def get_backend(args):
     return service.backend(args.backend) if args.backend else service.least_busy(operational=True, simulator=False)
 
 
-def run(backend, circuits_and_values, shots=SHOTS):
-    """Transpile and run (circuit, parameter values) pubs; return counts per pub (list over parameter sets)."""
+def submit(backend, circuits_and_values, shots=SHOTS):
+    """Transpile (circuit, parameter values) pubs and submit them; returns the job without waiting."""
     pm = generate_preset_pass_manager(backend=backend, optimization_level=3, seed_transpiler=1)
     pubs = [(pm.run(qc), vals) if vals is not None else (pm.run(qc),) for qc, vals in circuits_and_values]
     sampler = Sampler(mode=backend)
     if backend.name.startswith("fake"):
         sampler.options.simulator.seed_simulator = 1
     job = sampler.run(pubs, shots=shots)
-    print(f"submitted job {job.job_id()} to {backend.name}; waiting...")
-    result = job.result()
+    print(f"submitted job {job.job_id()} to {backend.name}")
+    return job
+
+
+def counts_from_result(result):
+    """Counts for each pub, as a list over its parameter sets."""
     counts = []
     for r in result:
-        n = int(np.prod(r.data.meas.shape)) or 1
-        counts.append([r.data.meas.get_counts(loc=i) for i in range(n)] if r.data.meas.shape else [r.data.meas.get_counts()])
-    return job.job_id(), counts
+        meas = r.data.meas
+        counts.append([meas.get_counts(loc=i) for i in range(meas.shape[0])] if meas.shape else [meas.get_counts()])
+    return counts
+
+
+def run(backend, circuits_and_values, shots=SHOTS):
+    """Submit, wait for the result, and return (job id, counts)."""
+    job = submit(backend, circuits_and_values, shots)
+    print("waiting...")
+    return job.job_id(), counts_from_result(job.result())
 
 
 def record(name, backend, job_id, **data):
@@ -180,13 +193,68 @@ def plot_vqe(path):
           f"exact {d['E_exact']:.4f}")
 
 
+PENDING = RESULTS / "pending.json"
+
+
+def submit_all(backend):
+    """Submit both experiments without waiting, and save what is needed to process them later."""
+    H, ansatz = vqe_setup()
+    thetas, E_sim = simulator_trajectory(H, ansatz)
+    _, circuits = measurement_circuits(H, ansatz)
+    bell_job = submit(backend, [(bell_circuit(), None)])
+    vqe_job = submit(backend, [(qc, thetas) for qc in circuits])
+    RESULTS.mkdir(exist_ok=True)
+    PENDING.write_text(json.dumps({
+        "submitted": time.ctime(), "backend": backend.name,
+        "bell": {"job_id": bell_job.job_id()},
+        "vqe": {"job_id": vqe_job.job_id(), "thetas": thetas.tolist(), "E_simulator": E_sim.tolist(),
+                "E_exact": float(np.linalg.eigvalsh(H.to_matrix()).min())},
+    }, indent=1))
+    print("saved", PENDING.relative_to(RESULTS.parent.parent), "- run with --retrieve later")
+
+
+def retrieve_all():
+    """Check the submitted jobs; save results and redraw the figures for those that have finished."""
+    from qiskit_ibm_runtime import QiskitRuntimeService
+    service = QiskitRuntimeService()
+    pending = json.loads(PENDING.read_text())
+    backend = service.backend(pending["backend"])
+    finished = []
+    for name in ["bell", "vqe"]:
+        info = pending[name]
+        job = service.job(info["job_id"])
+        status = job.status()
+        status = getattr(status, "name", status)
+        print(f"{name}: job {info['job_id']} on {pending['backend']} is {status}")
+        if status != "DONE":
+            continue
+        counts = counts_from_result(job.result())
+        extra = {k: v for k, v in info.items() if k != "job_id"}
+        if name == "bell":
+            path = record("bell", backend, info["job_id"], counts=counts[0][0])
+            plot_bell(path)
+        else:
+            path = record("vqe", backend, info["job_id"], counts=counts, **extra)
+            plot_vqe(path)
+        finished.append(name)
+    return finished
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--fake", action="store_true", help="use a fake (simulated noisy) device")
     ap.add_argument("--backend", help="name of the IBM device to use (default: least busy)")
     ap.add_argument("--replot", action="store_true", help="only redraw figures from saved results")
     ap.add_argument("--only", choices=["bell", "vqe"], help="run only one of the experiments")
+    ap.add_argument("--submit", action="store_true", help="submit the jobs and return without waiting")
+    ap.add_argument("--retrieve", action="store_true", help="collect the results of previously submitted jobs")
     args = ap.parse_args()
+    if args.submit:
+        submit_all(get_backend(args))
+        raise SystemExit
+    if args.retrieve:
+        retrieve_all()
+        raise SystemExit
     suffix = "_fake" if args.fake else ""
     if not args.replot:
         backend = get_backend(args)

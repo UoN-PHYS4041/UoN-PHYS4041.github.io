@@ -34,7 +34,9 @@ All work so far is on the **`dev`** branch. `main` (and the live site) still has
 
 ## Outstanding
 
-- [ ] **Hardware figures:** run `uv run python figures/hardware.py` with the convenor's IBM credentials saved on the machine. This regenerates `BellState_IBM.svg` (Lecture 2) and `VQE.svg` (Lecture 4) on a real device. Then update the Lecture 4 VQE caption, which currently says the data is from a previous year, and check the Lecture 2 text against the new numbers. The script is already tested on a fake device.
+- [ ] **Hardware figures:** jobs were **submitted on 16 Dec 2026** to `ibm_fez`, while it was in maintenance. They are queued: Bell `dchhgi9kg2os73ei4iag` and VQE `dchhgi9kg2os73ei4ibg`. The details are saved in `figures/hardware_results/pending.json`.
+  - Collect the results with `uv run python figures/hardware.py --retrieve`. This saves the results and redraws `BellState_IBM.svg` (Lecture 2) and `VQE.svg` (Lecture 4) for any job that has finished; it is safe to run repeatedly.
+  - Then update the Lecture 4 VQE caption, which currently says the data is from a previous year, and check the Lecture 2 text against the new numbers.
 - [ ] **IBM Classroom account:** check that the steps under "Option A" in `content/outline/hardwareAccess.md` match the real invitation flow.
 - [ ] **Projects:** the convenor's final read-through of the simplified main tasks.
 - [ ] **Publish:**
