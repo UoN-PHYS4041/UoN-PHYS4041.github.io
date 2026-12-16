@@ -73,7 +73,7 @@ width: 100%
 align: center
 ---
 
-Comparison of the performance of gradient descent using different methods to approximate (or evaluate) the gradient. (Left) Optimisation of the single qubit gate from {numref}`sec-tomography`. (Right) VQE from {numref}`sec-VQE`. 
+Comparison of the performance of gradient descent using different methods to approximate (or evaluate) the gradient. (Left) Optimisation of the single qubit gate from {numref}`sec-tomography`, using exact expectation values and the squared distance $L^2$ between the Bloch vectors as the loss. (Right) VQE for HeH$^+$ at $R=90$ pm from {numref}`sec-VQE`, with 8192 shots per energy. 
 ``` 
 
 
@@ -129,7 +129,7 @@ width: 100%
 align: center
 ---
 
-Results of running SPSA 10 times. (Left) Optimisation of the single qubit gate from {numref}`sec-tomography`. (Right) VQE from {numref}`sec-VQE`. 
+Results of running SPSA 10 times, from the same initial angles. (Left) Optimisation of the single qubit gate from {numref}`sec-tomography` (loss $L^2$, exact expectation values). (Right) VQE for HeH$^+$ at $R=90$ pm from {numref}`sec-VQE`, with 8192 shots per energy. 
 ``` 
 
 

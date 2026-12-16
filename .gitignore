@@ -168,3 +168,6 @@ notebooks/data/MNIST/
 notebooks/**/results/
 notebooks/**/MNIST/
 notebooks/**/FashionMNIST/
+
+# figure scripts: test runs on fake devices
+figures/hardware_results/*_fake.json

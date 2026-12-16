@@ -80,4 +80,8 @@ Students set up the same environment from `pyproject.toml` + `uv.lock`. See `con
 
 - **Citations**: add BibTeX entries to `references.bib` and cite with `` {cite}`key` ``. MyST lists references at the bottom of each page automatically.
 - **Figures**: use PNG or SVG, not PDF, because browsers can't show PDF figures. To convert a PDF: `pdftocairo -svg in.pdf out.svg`.
+- **Regenerating lecture figures**: the scripts in `figures/` write straight into `content/images/`:
+  - `uv run python figures/lecture3.py`: Bloch-sphere rotations and the rotation-gate optimisation;
+  - `uv run python figures/lecture5.py`: the gradient-method comparison and repeated SPSA runs;
+  - `uv run python figures/hardware.py`: the Bell state (Lecture 2) and VQE (Lecture 4) on a real IBM device. This needs saved IBM credentials and about 2 minutes of QPU time. Use `--fake` to test on a simulated device first, and `--replot` to redraw from the saved results in `figures/hardware_results/`.
 - **Clean build**: `uv run jupyter book clean --all`.

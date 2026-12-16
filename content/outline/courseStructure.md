@@ -35,12 +35,12 @@ The module will be in the style of student-centred learning, based on projects a
 
 * Project and paper (as a group): 70%
 * Presentation and discussion (individual): 30%
-* **PAPER DEADLINE 4pm May 12th, 2026 (submit via Moodle)**
+* **PAPER DEADLINE 4pm Thursday 13th May 2027 (submit via Moodle)**
 * **Presentation date TBD after papers submitted** 
 
 ## Lectures and Tutorials
 
-Lectures and Tutorials will be held in person Tuesday 10:00-12:00 (Pope-A21) starting Friday 30th January.
+Lectures and tutorials will be held in person on **Thursdays 9:00–11:00 in Physics C30**, starting on Thursday 28th January 2027 (week 19). Sessions run in weeks 19–27 (28th January – 25th March) and weeks 32–33 (29th April and 6th May).
 
 The first six sessions will be lectures covering the course content. The remaining sessions will be tutorials where you will be working on your group projects. 
 
